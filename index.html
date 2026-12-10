@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111411">
+    <title>House of Chess — Local game</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="chess.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="House of Chess home">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <span>HOUSE <span class="brand-light">OF CHESS</span></span>
+        </a>
+        <span class="game-mode"><span class="live-dot"></span> <span id="game-mode-label">LOCAL · TWO PLAYERS</span></span>
+      </header>
+
+      <section class="game-layout" aria-label="Chess game">
+        <div class="board-column">
+          <div class="player-card opponent-card" id="black-player">
+            <div class="player-avatar black-avatar" aria-hidden="true"><span class="piece-icon black-piece piece-k"></span></div>
+            <div class="player-info">
+              <span class="player-name" id="black-name">Black</span>
+              <span class="player-caption" id="black-caption">Player 2</span>
+            </div>
+            <span class="turn-indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="board-frame">
+            <div class="chessboard" id="board" role="grid" aria-label="Chessboard"></div>
+          </div>
+
+          <div class="player-card" id="white-player">
+            <div class="player-avatar white-avatar" aria-hidden="true"><span class="piece-icon white-piece piece-k"></span></div>
+            <div class="player-info">
+              <span class="player-name" id="white-name">White</span>
+              <span class="player-caption" id="white-caption">Player 1</span>
+            </div>
+            <span class="turn-indicator" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <aside class="game-panel" aria-label="Game controls and move history">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">THE BOARD IS YOURS</p>
+              <h1>Make your move.</h1>
+            </div>
+            <span class="heading-knight" aria-hidden="true">♘</span>
+          </div>
+
+          <div class="turn-card" id="turn-card" aria-live="polite">
+            <span class="turn-piece piece-icon white-piece piece-p" id="turn-piece" aria-hidden="true"></span>
+            <div>
+              <span class="turn-label">CURRENT TURN</span>
+              <strong id="turn-status">White to move</strong>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="button button-primary" id="new-game" type="button">
+              <span aria-hidden="true">＋</span> New Game
+            </button>
+            <button class="button button-secondary" id="undo-move" type="button" disabled>
+              <span aria-hidden="true">↶</span> Undo Move
+            </button>
+            <button class="button button-secondary" id="flip-board" type="button">
+              <span aria-hidden="true">⇅</span> Flip Board
+            </button>
+            <button class="button button-secondary button-ai" id="toggle-ai" type="button">
+              <span aria-hidden="true">♟</span> <span id="mode-button-text">Play vs King_Freeblade</span>
+            </button>
+            <button class="button button-secondary button-import" id="open-import" type="button">
+              <span aria-hidden="true">↓</span> Import Chess.com Games
+            </button>
+            <p class="style-summary" id="style-summary" role="status" aria-live="polite">Loading saved games…</p>
+            <p class="import-summary" id="import-summary" hidden></p>
+          </div>
+
+          <section class="history-section" aria-labelledby="history-title">
+            <div class="section-heading">
+              <h2 id="history-title">Move History</h2>
+              <span class="move-count" id="move-count">0 MOVES</span>
+            </div>
+            <div class="history-table" aria-live="polite">
+              <div class="history-header">
+                <span>#</span><span>WHITE</span><span>BLACK</span>
+              </div>
+              <ol class="move-list" id="move-list" aria-label="Moves in algebraic notation"></ol>
+              <p class="history-empty" id="history-empty">The opening move is yours.</p>
+            </div>
+          </section>
+
+          <p class="panel-note"><span aria-hidden="true">♙</span> Learned style + local search. No server.</p>
+        </aside>
+      </section>
+      <footer class="footer"><span>HOUSE OF CHESS</span><span>PLAY IN PERSON · PLAY FAIR</span></footer>
+    </main>
+
+    <dialog class="promotion-dialog" id="promotion-dialog" aria-labelledby="promotion-title">
+      <form method="dialog">
+        <p class="eyebrow">A PAWN HAS REACHED THE END</p>
+        <h2 id="promotion-title">Choose a promotion</h2>
+        <div class="promotion-options" id="promotion-options"></div>
+        <button class="cancel-promotion" value="cancel">Cancel</button>
+      </form>
+    </dialog>
+
+    <dialog class="import-dialog" id="import-dialog" aria-labelledby="import-title">
+      <form class="import-form" id="import-form">
+        <p class="eyebrow">LEARN FROM REAL GAMES</p>
+        <h2 id="import-title">Import Chess.com games</h2>
+        <label class="import-label" for="chesscom-username">Chess.com profile or username</label>
+        <input class="import-input" id="chesscom-username" name="username" value="king_freeblade" autocomplete="off" required>
+        <label class="import-label" for="import-range">Game history</label>
+        <select class="import-input" id="import-range" name="range">
+          <option value="all">All available public games</option>
+          <option value="12">Last 12 months</option>
+        </select>
+        <p class="import-privacy">Only public games are fetched. Games are saved in this browser; no Chess.com login is needed.</p>
+        <p class="import-status" id="import-status" role="status" aria-live="polite"></p>
+        <div class="import-actions">
+          <button class="button button-secondary" id="close-import" type="button">Close</button>
+          <button class="button button-primary" id="start-import" type="submit">Import games</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
